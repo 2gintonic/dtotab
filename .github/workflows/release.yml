@@ -1,0 +1,44 @@
+name: Build and Release
+
+# Questo script si avvia solo quando crei un "Tag" di versione su GitHub (es. v1.0.0)
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build binaries
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Compila per questi sistemi operativi e processori (incluso Apple Silicon 'arm64')
+        goos: [linux, windows, darwin]
+        goarch: [amd64, arm64]
+
+    steps:
+      - name: Checkout del codice
+        uses: actions/checkout@v4
+
+      - name: Configurazione ambiente Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Compilazione
+        run: |
+          # Assegna un nome chiaro al file in base al sistema operativo
+          OUTPUT_NAME=dtotab-${{ matrix.goos }}-${{ matrix.goarch }}
+          if [ "${{ matrix.goos }}" = "windows" ]; then
+            OUTPUT_NAME=$OUTPUT_NAME.exe
+          fi
+
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -o $OUTPUT_NAME main.go
+
+      - name: Caricamento nella Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dtotab-*

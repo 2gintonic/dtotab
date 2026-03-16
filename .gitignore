@@ -1,0 +1,16 @@
+
+dtotab
+dtotab.exe
+dtotab_linux
+
+
+.DS_Store
+Thumbs.db
+
+
+*_dtotab.md
+
+
+.vscode/
+.idea/
+.zed/
