@@ -1,10 +1,10 @@
 # dtotab (Directory To Table)
 
-**dtotab** è uno strumento a riga di comando che legge il contenuto della directory indicata dall'utente e lo inserisce in una tabella Markdown. 
+**dtotab** è uno strumento CLI che legge il contenuto di una directory e lo inserisce in una tabella Markdown.
 
-## Installazione Globale (Consigliata)
+## Installazione
 
-### Metodo 1: Tramite Go
+### Metodo 1 (consigliato):
 Se Go è installato sul tuo sistema:
 
 ```bash
@@ -43,7 +43,7 @@ chmod +x dtotab-darwin-arm64
 sudo mv dtotab-darwin-arm64 /usr/local/bin/dtotab
 ```
 
-3. **(Solo per utenti macOS)** Rimuovi il blocco di sicurezza di Apple (Gatekeeper) per i file scaricati da internet:
+3. **(Solo per macOS)** Rimuovi il blocco di sicurezza di Apple (Gatekeeper) per i file scaricati da internet:
 ```bash
 sudo xattr -d com.apple.quarantine /usr/local/bin/dtotab
 ```
@@ -55,21 +55,16 @@ Ora puoi digitare `dtotab` da qualsiasi directory nel tuo terminale.
 ### Metodo 3: Windows
 Scarica il file `dtotab-windows-amd64.exe` dalla sezione **Releases**.
 
-1. Crea una cartella dedicata ai tuoi tool da riga di comando (es. `C:\ToolCLI\`) e sposta il file scaricato al suo interno, rinominandolo semplicemente in `dtotab.exe`.
+1. Crea una cartella dedicata ai tuoi tool da riga di comando (es. `C:\StrumentiShell\`) e sposta il file scaricato al suo interno, rinominandolo semplicemente in `dtotab.exe`.
 2. Apri il menu Start, cerca **"Variabili d'ambiente"** e clicca su "Modifica le variabili di ambiente di sistema".
 3. Clicca sul pulsante **"Variabili d'ambiente..."** in basso a destra.
 4. Nella finestra inferiore (Variabili di sistema), cerca la variabile chiamata **`Path`**, selezionala e clicca su **Modifica**.
-5. Clicca su **Nuovo** e incolla il percorso della cartella che hai creato (es. `C:\ToolCLI\`).
+5. Clicca su **Nuovo** e incolla il percorso della cartella che hai creato (es. `C:\StrumentiShell\`).
 6. Premi OK su tutte le finestre per salvare.
 
 Ora puoi aprire il Prompt dei Comandi o PowerShell da qualsiasi cartella e digitare `dtotab`.
 
 ---
-
-### Troubleshooting:
-
-- Errore: "comando non trovato" (command not found): Questo significa che la cartella dove èinstallato dtotab non è nel PATH del tuo sistema. Verifica di aver seguito correttamente i passaggi per aggiungere la cartella al PATH (Metodo 2) o, se hai usato go install, assicurati che ~/go/bin (o %USERPROFILE%\ \bin su Windows) sia nel tuo PATH.
-- Errore su macOS: "non può essere aperto perché proviene da uno sviluppatore non identificato": Se hai saltato il passaggio xattr, il sistema blocca l'esecuzione. Apri le Impostazioni di Sistema > Privacy e Sicurezza e dovresti vedere un messaggio relativo a dtotab con un pulsante "Apri lo stesso". In alternativa, esegui il comando xattr fornito nelle istruzioni.
 
 ## Utilizzo
 
@@ -79,12 +74,12 @@ Sintassi di base:
 dtotab [directory_da_analizzare] [modificatori...]
 ```
 
-*(Se non specifichi la directory, il programma te la chiederà in modo interattivo, così come ti chiederà dove salvare il file generato).*
+*(Se non specifichi la directory, il programma te la chiederà, così come ti chiederà dove salvare il file generato).*
 
 ### Guida
 * `-Help` : Mostra l'elenco completo dei modificatori disponibili.
 
-### Modificatori di Colonna
+### Colonne
 Decidi quali informazioni mostrare nella tabella:
 * `-N` : Aggiunge una colonna con la numerazione delle righe.
 * `-P[n]` : Mostra la cartella genitore. Esplora fino alla profondità `n` (es. `-P2`). Usato da solo (`-P`) esplora solo il primo livello.
@@ -93,13 +88,13 @@ Decidi quali informazioni mostrare nella tabella:
 * `--Count` : Se la riga è una cartella, mostra quanti elementi contiene.
 * `--Link` : Formatta il nome del file come un link Markdown cliccabile (usa percorsi assoluti, perfetto per Obsidian).
 
-### Filtri e Ricerca
+### Filtri & Ricerca
 * `-T[ext]` : Include SOLO i file con le estensioni specificate (es. `-Tjpg,md,txt`).
 * `-E[nome]` : ESCLUDE file, cartelle o estensioni (es. `-E.DS_Store,node_modules`).
 * `-Min[val]` / `-Max[val]` : Filtra i file per dimensione (es. `-Min500M`, `-Max2G`).
 * `--Hidden` : Forza l'inclusione di file e cartelle nascoste.
 
-### Ordinamento
+### Ordine
 * `-Oa` : Ordina alfabeticamente (Default).
 * `-Os` : Ordina per dimensione (dal più grande al più piccolo).
 * `-ODm` : Ordina per data di modifica (dal più recente).
@@ -107,7 +102,7 @@ Decidi quali informazioni mostrare nella tabella:
 
 ## Esempi Pratici
 
-**1. Analisi base di un server o NAS:**
+**1. Catalogare gli elementi di una cartella in un nas:**
 ```bash
 dtotab /Mio/NAS/Documenti -N -P2 -S
 ```

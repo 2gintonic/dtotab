@@ -83,7 +83,7 @@ func printHelp() {
 Genera report in formato Markdown esplorando il tuo file system.
 
 USO COMPLETO:
-  dtotab [directory_da_analizzare] [modificatori...]
+  dtotab [directory_da_analizzare] [modificatori]
 
 MODIFICATORI DI COLONNA (Cosa mostrare):
   -N          Aggiunge una colonna con la numerazione delle righe.
@@ -94,20 +94,20 @@ MODIFICATORI DI COLONNA (Cosa mostrare):
   --Link      Formatta il nome del file come un link Markdown cliccabile (Percorso Assoluto).
 
 FILTRI E RICERCA (Cosa includere/escludere):
-  -T[ext]     Include SOLO i file con le estensioni specificate, separate da virgola (es. -Tjpg,md,txt).
-  -E[nome]    ESCLUDE file, cartelle o estensioni specifiche (es. -E.DS_Store,node_modules).
+  -T[ext]     Include solo i file con le estensioni specificate, separate da virgola (es. -Tjpg,md,txt).
+  -E[nome]    esclude file, cartelle o estensioni specifiche (es. -E.DS_Store,node_modules).
   -Min[val]   Mostra solo i file più grandi del valore indicato (es. -Min500M, -Min2G).
   -Max[val]   Mostra solo i file più piccoli del valore indicato (es. -Max10M).
   --Hidden    Forza l'inclusione di file e cartelle nascoste (che iniziano con il punto).
 
 ORDINAMENTO (Come mostrare i risultati):
-  -Oa         Ordina alfabeticamente (Comportamento di default).
+  -Oa         Ordina alfabeticamente (ormai default ma ho paura di rompere tutto togliendolo).
   -Os         Ordina per dimensione, dal più grande al più piccolo.
   -ODm        Ordina per data di modifica, dal più recente al più vecchio.
   -ODc        Ordina per data di creazione, dal più recente al più vecchio.
 
 COMANDI UTILI:
-  -Help       Mostra questo manuale di istruzioni.
+  -Help       Sei qui.
   -Ciao       Mostra la versione del programma e il link alla repository.`
 
 	fmt.Println(helpText)
@@ -120,7 +120,8 @@ func parseArgs() Config {
 			os.Exit(0)
 		}
 		if strings.EqualFold(arg, "-ciao") {
-			fmt.Println(`dtotab versione 1.0, digita dtotab -Help per documentazione oppure vai su "inserirò poi un link GitHub qui"`)
+			fmt.Println("dtotab versione 1.0 - Digita 'dtotab -Help' per la documentazione interna")
+			fmt.Println("oppure leggi il manuale completo qui: 👉 https://github.com/2gintonic/dtotab/blob/main/README.md")
 			os.Exit(0)
 		}
 	}
