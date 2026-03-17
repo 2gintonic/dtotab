@@ -1,31 +1,32 @@
 # dtotab (Directory To Table)
 
-**dtotab** è uno strumento a riga di comando che legge il contenudo della directory indicata dall'utente e ne riporta il contenuto in una tabella in formato Markdown. 
+**dtotab** è uno strumento a riga di comando che legge il contenuto della directory indicata dall'utente e lo inserisce in una tabella Markdown. 
 
 ## Installazione Globale (Consigliata)
 
 ### Metodo 1: Tramite Go
-Se hai Go installato sul tuo sistema, l'installazione richiede un solo comando. Go scaricherà, compilerà e posizionerà automaticamente l'eseguibile nel tuo PATH:
+Se Go è installato sul tuo sistema:
 
 ```bash
 go install github.com/2gintonic/dtotab@latest
 ```
-### ! Nota per utenti macOS/Linux !
-Per utilizzare il tuo tool dtotab dal terminale, devi assicurarti che la directory sopra sia inclusa nella variabile d'ambiente PATH del tuo sistema.
+### ! Nota per macOS/Linux !
+Per usare **dtotab** la directory di installazione deve essere inclusa nella PATH del tuo sistema.
 
 Per aggiungere la directory al PATH, esegui il seguente comando e riavvia il terminale:
 
 ```bash
 echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.zshrc
 source ~/.zshrc
+```
 
 ---
 
 ### Metodo 2: macOS e Linux
-Scarica il file binario corretto per il tuo sistema dalla sezione **Releases** di GitHub. 
+Scarica il file binario per il tuo sistema dalla sezione **Releases** di GitHub. 
 
 macOS (Intel): `dtotab-darwin-amd64`
-macOS (Apple Silicon M1/M2/M3): `dtotab-darwin-arm64`
+macOS (Apple Silicon): `dtotab-darwin-arm64`
 Linux (64-bit): `dtotab-linux-amd64`
 Linux (ARM64, es. Raspberry Pi): `dtotab-linux-arm64`
 Windows (64-bit): `dtotab-windows-amd64.exe`
@@ -65,7 +66,7 @@ Ora puoi aprire il Prompt dei Comandi o PowerShell da qualsiasi cartella e digit
 
 ---
 
-### Troubleshooting
+### Troubleshooting:
 
 - Errore: "comando non trovato" (command not found): Questo significa che la cartella dove èinstallato dtotab non è nel PATH del tuo sistema. Verifica di aver seguito correttamente i passaggi per aggiungere la cartella al PATH (Metodo 2) o, se hai usato go install, assicurati che ~/go/bin (o %USERPROFILE%\ \bin su Windows) sia nel tuo PATH.
 - Errore su macOS: "non può essere aperto perché proviene da uno sviluppatore non identificato": Se hai saltato il passaggio xattr, il sistema blocca l'esecuzione. Apri le Impostazioni di Sistema > Privacy e Sicurezza e dovresti vedere un messaggio relativo a dtotab con un pulsante "Apri lo stesso". In alternativa, esegui il comando xattr fornito nelle istruzioni.
